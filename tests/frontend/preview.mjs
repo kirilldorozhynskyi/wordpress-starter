@@ -45,6 +45,10 @@ const server = await createServer({
 	configFile: false,
 	cacheDir: resolve('node_modules/.cache/wordpress-starter-form-preview'),
 	plugins: [vue(), tailwind(), motionFixture],
+	optimizeDeps: {
+		entries: ['tests/frontend/fixtures/*.html', 'tests/frontend/fixtures/motion.ts'],
+		include: ['primevue/checkbox', 'primevue/floatlabel', 'primevue/inputtext', 'primevue/message', 'primevue/select', 'primevue/textarea'],
+	},
 	resolve: {
 		alias: { '@': resolve('wp-content/themes/inertia/resources/Private/js'), '~fonts': resolve('wp-content/themes/inertia/resources/Public/Fonts') },
 	},

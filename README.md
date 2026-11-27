@@ -102,4 +102,4 @@ and migration.
 Frontend structure, supported form fields and isolated UI checks: [frontend guide](docs/frontend-structure.md). Run `npm run test:frontend` for regression
 tests.
 
-Release notes for [4.4.1](docs/releases/4.4.1.md), [4.4.0](docs/releases/4.4.0.md), and [4.3.0](docs/releases/4.3.0.md).
+Release notes for [4.4.2](docs/releases/4.4.2.md), [4.4.1](docs/releases/4.4.1.md), [4.4.0](docs/releases/4.4.0.md), and [4.3.0](docs/releases/4.3.0.md).
