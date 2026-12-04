@@ -8,7 +8,7 @@
 		"WordPress",
 		"Starter"
 	],
-	"version": "4.4.2",
+	"version": "4.4.3",
 	"require": {
 		"php": ">=8.4.1",
 		"ext-json": "*",
@@ -26,14 +26,14 @@
 		"timber/timber": "^2.5.2",
 		"vlucas/phpdotenv": "^5.8.1",
 		"wpackagist-plugin/duplicate-post": "^4.7",
-		"wpackagist-plugin/ewww-image-optimizer": "^8.9.2",
+		"wpackagist-plugin/ewww-image-optimizer": "^8.9.3",
 		"wpackagist-plugin/query-monitor": "^4.1.2",
 		"wpackagist-plugin/redirection": "^5.10.1",
-		"wpackagist-plugin/simple-custom-post-order": "^2.9.1",
+		"wpackagist-plugin/simple-custom-post-order": "^2.9.2",
 		"wpackagist-plugin/wp-mail-smtp": "^4.10.5",
 		"wpengine/advanced-custom-fields-pro": "^6.8.12",
 		"yahnis-elsts/plugin-update-checker": "^5.7",
-		"yoast/wordpress-seo": "^28.9"
+		"yoast/wordpress-seo": "^29.0"
 	},
 	"repositories": [
 		{
