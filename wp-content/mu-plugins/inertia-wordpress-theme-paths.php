@@ -348,7 +348,8 @@ namespace EvoMark\InertiaWordpress\Theme {
 
             public static function init()
             {
-                add_filter('template_include', [__CLASS__, 'handleTemplateInclude']);
+                // Let routers choose a template before Inertia renders a response.
+                add_filter('template_include', [__CLASS__, 'handleTemplateInclude'], PHP_INT_MAX);
                 self::addTemplateDirectories();
                 self::enqueueScripts();
                 self::getThemeVersion();
@@ -397,8 +398,15 @@ namespace EvoMark\InertiaWordpress\Theme {
 
             public static function handleTemplateInclude($template)
             {
+                $template = (string) $template;
+                $themeDir = get_stylesheet_directory();
+                $controllerDir = $themeDir . '/controllers';
+
+                if (dirname($template) !== $controllerDir && $template !== $themeDir . '/index.php' && is_file($template)) {
+                    return $template;
+                }
+
                 $templateName = basename($template);
-                $controllerDir = get_stylesheet_directory() . '/controllers';
                 $controllerFile = $controllerDir . '/' . $templateName;
 
                 if (file_exists($controllerFile)) {
@@ -420,6 +428,8 @@ namespace EvoMark\InertiaWordpress\Theme {
                     $controller = new $class();
                     echo $controller->handle();
                 }
+
+                return '';
             }
 
             public static function addTemplateDirectories($templateBases = null)
